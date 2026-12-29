@@ -1,3 +1,4 @@
+
 import { useRef } from "react";
 import {
   motion,
@@ -18,6 +19,7 @@ const bubbles = Array.from({ length: 18 }, (_, index) => ({
 
 export default function UnderwaterScene({ children }) {
   const sceneRef = useRef(null);
+  const videoRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -31,8 +33,8 @@ export default function UnderwaterScene({ children }) {
     restDelta: 0.001,
   });
 
-  const imageY = useTransform(smoothProgress, [0, 1], [0, 95]);
-  const imageScale = useTransform(smoothProgress, [0, 1], [1.08, 1.14]);
+  const videoY = useTransform(smoothProgress, [0, 1], [0, 95]);
+  const videoScale = useTransform(smoothProgress, [0, 1], [1.08, 1.14]);
   const lightY = useTransform(smoothProgress, [0, 1], [0, 55]);
   const lightOpacity = useTransform(smoothProgress, [0, 1], [0.25, 0.08]);
 
@@ -42,23 +44,34 @@ export default function UnderwaterScene({ children }) {
       ref={sceneRef}
       className="relative isolate min-h-[100svh] overflow-hidden bg-ocean"
     >
-      {/* Single image: includes turtle, diver, fish, and coral. */}
+      {/* Underwater background video */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-12 z-0 bg-cover bg-[60%_center] sm:bg-center"
+        className="pointer-events-none absolute -inset-12 z-0 overflow-hidden"
         style={{
-          backgroundImage: "url('/images/underwater-bg.png')",
-          y: reducedMotion ? 0 : imageY,
-          scale: reducedMotion ? 1.08 : imageScale,
+          y: reducedMotion ? 0 : videoY,
+          scale: reducedMotion ? 1.08 : videoScale,
           willChange: reducedMotion ? "auto" : "transform",
         }}
-      />
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="h-full w-full object-cover object-[60%_center] sm:object-center"
+        >
+          <source src="/videos/banner-video.mp4" type="video/mp4" />
+        </video>
+      </motion.div>
 
-      {/* Keep heading readable over the photographic background. */}
+      {/* Keep heading readable over the video */}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#021722]/90 via-[#021722]/50 to-[#021722]/5" />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-ocean via-ocean/10 to-[#021722]/15" />
 
-      {/* Light beams shift gently with scrolling. */}
+      {/* Light beams */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[2]"
@@ -71,7 +84,7 @@ export default function UnderwaterScene({ children }) {
         }}
       />
 
-      {/* Small ambient bubbles rise continuously. */}
+      {/* Ambient bubbles */}
       {!reducedMotion && (
         <div
           aria-hidden="true"
@@ -103,66 +116,8 @@ export default function UnderwaterScene({ children }) {
         </div>
       )}
 
-      {/* Existing App.jsx hero text and buttons. */}
+      {/* Hero content from App.jsx */}
       <div className="relative z-10">{children}</div>
     </section>
   );
 }
-
-
-
-// import { useRef, useEffect } from "react";
-
-// export default function UnderwaterScene({ children }) {
-//   const videoRef = useRef(null);
-
-//   useEffect(() => {
-//     const video = videoRef.current;
-//     if (!video) return;
-
-//     console.log("Video URL:", video.currentSrc);
-
-//     video.play().catch((error) => {
-//       console.error("Autoplay failed:", error);
-//     });
-//   }, []);
-
-//   return (
-//     <section
-//       id="home"
-//       className="relative min-h-screen overflow-hidden bg-black"
-//     >
-//       <video
-//         ref={videoRef}
-//         autoPlay
-//         muted
-//         loop
-//         playsInline
-//         controls
-//         preload="auto"
-//         className="absolute inset-0 h-full w-full object-cover"
-//         onLoadedData={() => {
-//           console.log("Video loaded successfully");
-//         }}
-//         onPlaying={() => {
-//           console.log("Video is playing");
-//         }}
-//         onError={(e) => {
-//           console.error(
-//             "Video error:",
-//             e.currentTarget.error
-//           );
-//         }}
-//       >
-//         <source
-//           src="/videos/underwater-hero.MP4"
-//           type="video/mp4"
-//         />
-//       </video>
-
-//       <div className="pointer-events-none relative z-10">
-//         {children}
-//       </div>
-//     </section>
-//   );
-// }

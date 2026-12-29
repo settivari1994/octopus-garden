@@ -1,29 +1,20 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bodoni Moda", serif;
-  --font-body: "Outfit", sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
 
   --color-ocean: #071F2B;
   --color-ocean-light: #104A59;
   --color-ivory: #F5F0E6;
   --color-sand: #D5C19A;
-}
 
-
-html {
-  min-width: 320px;
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-#home,
-#experience,
-#about,
-#contact {
-  scroll-margin-top: 90px;
+  /* Primary CTA colours */
+  --color-cta: #B8D8D0;
+  --color-cta-hover: #D5E8E2;
+  --color-cta-text: #071F2B;
 }
 
 :root {
@@ -36,7 +27,11 @@ html {
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
+  line-height: 1.6;
   scroll-behavior: smooth;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 400ms var(--ease-luxury);
 }
 
 * {
@@ -45,13 +40,22 @@ html {
 
 html {
   min-width: 320px;
-  scroll-padding-top: 1rem;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+#home,
+#experience,
+#about,
+#contact {
+  scroll-margin-top: 90px;
 }
 
 button,
@@ -83,29 +87,13 @@ img {
   background: var(--color-sand);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-
-:root {
-  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-smooth: 400ms var(--ease-luxury);
-}
+/* Typography */
 
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
@@ -116,11 +104,17 @@ img {
 
 .eyebrow {
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
+
+p {
+  text-wrap: pretty;
+}
+
+/* Image hover effects */
 
 .image-hover {
   overflow: hidden;
@@ -136,8 +130,44 @@ img {
   }
 }
 
+/* Interactive links */
+
 .interactive-link {
   transition:
     color var(--transition-smooth),
     opacity var(--transition-smooth);
+}
+
+/* Primary CTA buttons */
+
+.bg-cta {
+  background-color: var(--color-cta);
+  color: var(--color-cta-text);
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.hover\:bg-cta-hover:hover {
+  background-color: var(--color-cta-hover);
+}
+
+/* Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 4px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

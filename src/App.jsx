@@ -14,6 +14,7 @@ import WomenOfOctopus from "./components/WomenOfOctopus";
 import FinalCTA from "./components/FinalCTA";
 import MobileBookingBar from "./components/MobileBookingBar";
 import StaySection from "./components/StaySection";
+import ExploreAndamans from "./components/ExperienceAndaman";
 
 const experiences = [
   {
@@ -119,50 +120,7 @@ export default function App() {
       <ExperiencePathways />
       <StaySection />
       <WomenOfOctopus />
-
-      <section id="experience" className="relative scroll-mt-24 bg-[#062633] px-5 py-24 sm:px-10 sm:py-32 lg:px-16">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ocean to-transparent" />
-        <div className="relative mx-auto max-w-[1600px]">
-          <div className="grid gap-8 md:grid-cols-2 md:items-end">
-            <Reveal>
-              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.27em] text-sand">Explore the Andamans</p>
-              <h2 className="font-display text-[clamp(3.1rem,5.5vw,6.4rem)] leading-[1.03]">
-                Adventures<br /><span className="italic text-sand">Beneath the Blue.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.12} className="md:justify-self-end">
-              <p className="max-w-md text-sm leading-8 text-white/70 sm:text-base">
-                From your first breath underwater to exploring breathtaking coral reefs, discover unforgettable scuba-diving experiences in the Andaman Islands.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3 lg:mt-20">
-            {experiences.map((item, index) => (
-              <Reveal key={item.number} delay={index * 0.12}>
-                <article className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0B3440] shadow-2xl shadow-black/10">
-                  <div className="image-hover relative aspect-[4/5] overflow-hidden sm:aspect-[5/5] md:aspect-[3/4]">
-                    <img src={item.image} alt={item.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#031821] via-[#031821]/15 to-transparent" />
-                    <span className="absolute left-6 top-6 text-xs font-semibold tracking-[0.2em] text-white">{item.number} / 03</span>
-                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-sand">{item.subtitle}</p>
-                      <h3 className="font-display text-4xl leading-none sm:text-5xl">{item.title}</h3>
-                    </div>
-                  </div>
-                  <div className="flex min-h-36 items-end justify-between gap-4 p-6 sm:p-8">
-                    <p className="max-w-[17rem] text-sm leading-7 text-white/70">{item.description}</p>
-                    <a href="#contact" aria-label={`Enquire about ${item.title}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand/50 text-sand transition-all duration-300 hover:-translate-y-1 hover:bg-sand hover:text-ocean">
-                      <ArrowUpRight size={19} />
-                    </a>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <ExploreAndamans/>
       <AdventureSection />
       <DivingCourses />
       <TestimonialsGallery />

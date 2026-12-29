@@ -58,7 +58,7 @@ export default function Header() {
             {searchOpen ? <X size={19} /> : <Search size={19} />}
           </button>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 whitespace-nowrap px-2 text-[10px] font-bold uppercase tracking-[0.08em] text-sand hover:text-white lg:inline-flex"><MessageCircle size={16} /> WhatsApp a Dive Pro</a>
-          <a href="#courses" onClick={closeAll} className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-sand px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#031821] transition-colors hover:bg-ivory sm:inline-flex">Book Now <ArrowUpRight size={15} /></a>
+          <a href="#courses" onClick={closeAll} className="rounded-full bg-cta px-6 py-3 text-xs font-bold text-cta-text hover:bg-cta-hover">BOOK NOW</a>
           <button type="button" onClick={() => { setMobileOpen(!mobileOpen); setSearchOpen(false); setActiveGroup(null); }} aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="mobile-site-navigation" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 xl:hidden">{mobileOpen ? <X size={19} /> : <Menu size={19} />}</button>
         </div>
       </div>
